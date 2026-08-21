@@ -1,0 +1,336 @@
+---
+title: "Workshop introdução a linguagem R"
+output: rmdformats::readthedown
+highlight: kate
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+```{r echo=FALSE, fig.align="center"}
+knitr::include_graphics("logo.png")
+```  
+
+# Primeiros passos
+
+## Atalhos importantes:
+
+- Roda uma linhas ou um bloco de código selecionado: ctrl+enter;
+- Criar chunks: ctrl+alt+i; 
+- Selecionar todos os códigos escritos: ctrl+a;
+- limpar o console: ctrl+l;
+- selecões múltiplas (Para a escrita e troca de código automática) : ctrl+alt+Down;
+- selectiona uma linha: shift+Down; 
+- copia e cola o código: ctrl+c e ctrl+v;
+- reformata(identa) o código selectionado: ctrl+shift+a; 
+
+## Operadores matemáticos
+
+```{r}
+2 + 2           #soma
+3 - 1           #subtração
+4 * 5           #multiplicação
+12 / 3          #divisão
+7 ^ 2           #exponenciação
+sqrt(144)       #radiciação
+exp(2)          #exponenciais
+log2(8)         #logaritmos de base 2
+log10(100)      #logaritmos de base 10
+log(20)         #logaritmos neperianos
+factorial(4)    #fatorial
+round(2.345)    #arredondamento sem casas decimais
+round(2.345, 1) #arredondamento com uma casa decimal
+round(2.345, 2) #arredondamento com duas casas decimais
+4%%2            #resto da divisão
+
+```
+
+## Alguns Objetos e funções matemáticas reservadas no R
+
+```{r}
+pi
+exp(1)
+round(exp(1),2)
+# args Mostra os argumentos de uma função
+args(round) 
+args(matrix)
+```
+
+## Alguns Objetos reservados no R
+
+```{r}
+letters[1:25]
+c # Concatenar valores
+t # Transpor uma matriz
+D # Calcular derivadas
+NA # Valor faltante (Not Avaiable)
+NaN # Indeterminado (Not a Number)
+Inf # Infinito
+TRUE # Variável lógica para verdadeiro, ou abreviação T
+FALSE # Variável lógica para falso, ou abreviação F
+NULL # Usado para especificar algo nulo ou vazio
+```
+
+
+## Operadores lógicos
+
+```{r}
+3 == 3 #Comparação de igualdade
+5 != 0 #Comparação de diferenças
+2 > 9  #Maior do que
+1 < 8  #Menor do que
+5 >= 5 #Maior ou igual
+4 <= 1 #Menor ou igual
+2 %in% c(1,2)   #pertence a um conjunto
+c(1,2) %in% c(1,2)
+c(1,2) %in% c(1)
+```
+
+## Criando Vetores numéricos
+
+```{r}
+vetor = 20
+class(vetor)
+```
+
+
+## Criando Vetores textuais
+
+```{r}
+vetor = "Comunidade de Estatística"
+class(vetor)
+```
+
+
+## Criando Vetores lógicos
+
+```{r}
+10 == 10
+logico = 10 == 10
+class(logico)
+```
+
+## Criando vetores com a função concatenate - c()
+
+```{r}
+novo_vetor <- c(1, 2, 5, 0, 3, 8, 20)
+novo_vetor
+```
+
+```{r}
+novo_texto <- c("COMUNIDADE DE ESTATÍSTICA", "R", "ESTATÍSTICA", "CIÊNCIA DE DADOS")
+novo_texto
+```
+
+## Criando fatores e os ordenando no R
+
+```{r}
+novo_texto_fator = factor(novo_texto)
+class(novo_texto_fator)
+levels(novo_texto_fator) #diz as categorias no fator
+nlevels(novo_texto_fator) #diz o número de categorias
+novo_texto_fator_ordenado <-
+  ordered(
+    novo_texto_fator,
+    levels = c(
+      "ESTATÍSTICA",
+      "COMUNIDADE DE ESTATÍSTICA",
+      "R",
+      "CIÊNCIA DE DADOS"
+    )
+  )
+levels(novo_texto_fator_ordenado)
+```
+
+## Criando duas ou mais classes diferentes dentro de um mesmo vetor
+
+```{r}
+vetor_estranho = c(1.7, "a")  ## character
+class(vetor_estranho)
+vetor_estranho[1]
+```
+
+```{r}
+vetor_estranho2 = c(FALSE, 2)   ## numeric
+class(vetor_estranho2)
+vetor_estranho2_character = as.character(vetor_estranho2)
+vetor_estranho2_character[1]
+```
+
+# Transformando classes
+
+```{r}
+vetor_estranho_numerico <- as.numeric(vetor_estranho)
+vetor_estranho_numerico[2]
+class(vetor_estranho_numerico)
+```
+
+## Usando o help
+
+```{r}
+?class
+help(class)
+```
+
+## Criando sequências no R
+
+```{r}
+sequencia1 = 1:4
+sequencia2 = seq(from = 1, to = 9, by=2)
+```
+
+## Criando vetores aleatórios no R
+
+```{r}
+#sorteia 5 valores entre 1 e 1000
+sample(1:1000,5) 
+#sorteia 5 valores do vetor sequencia 2, sem reposição
+sample(sequencia2,5,replace = F)
+#sorteia 5 valores do vetor sequencia 2, com reposição
+sample(sequencia2,5,replace = T) 
+```
+
+## Criando matrizes no R
+
+```{r}
+matriz_1 <- matrix(data = 1:10, nrow = 5, ncol = 2)     
+#por linha
+matriz_2 <- matrix(data = 1:10, nrow = 5, ncol = 2, byrow = TRUE) 
+```
+
+## Indexação matrizes
+
+- x[i] : Referência linha
+- x[i, j] : Referência linha e coluna
+
+## Indexando por linha
+
+```{r}
+matriz_2[1]
+```
+## Indexando por linha e coluna
+
+```{r}
+matriz_2[1,2]
+```
+
+## Indexando pela linha 4 e trazendo todas as colunas
+
+```{r}
+matriz_2[4,]
+```
+
+# Criando listas no R
+
+```{r}
+primeira_lista = list(Nomes = c("Thiago", "Erick"), Idades = c(34, 39))
+primeira_lista
+class(primeira_lista)
+```
+
+## Indexação listas
+
+- x[[i]] : Referência mais externa
+- x[[i]][j] : Referência mais interna
+
+
+```{r}
+primeira_lista[[1]]
+primeira_lista[[1]][1]
+primeira_lista[[1]][2]
+```
+
+## Lista de diferentes objetos
+
+```{r}
+segunda_lista = list(
+  Nomes = c("Thiago", "Erick", "Samara", "Lucas"),
+  Idades = list(
+    ano_2022 = c(33, 38, 22, 27),
+    ano_2023 = c(34, 39, 23, 28)
+  )
+)
+segunda_lista
+
+```
+
+## Setando diretórios, Criando arquivos e deletando arquivos e diretórios
+
+```{r}
+#vendo o caminho do diretorio que o R está apontando
+#getwd()
+#caminho = "."
+#setando o diretório
+#sewd(caminho)
+#vendo se existe o diretório
+dir.exists("diretorio_novo")
+#criando o diretório
+dir.create("diretorio_novo")
+#criando um novo arquivo
+arquivo_novo="diretorio_novo/arquivo_temporario.csv"
+#escrevendo o arquivo no diretório
+write.csv(data.frame(x=1:5),file=arquivo_novo,row.names = F)
+#Verifica os arquivos dentro do diretório
+dir()
+#deleta o diretório
+unlink("diretorio_novo", recursive = TRUE) 
+```
+
+## Criando Diretórios e arquivos temporários
+
+```{r}
+#diretorio temporário
+diretorio_temporariO_default=tempdir(check = TRUE)
+#cria um arquivo temporário com a extensão que desejar
+arquivo_temporario=tempfile(fileext = ".txt")
+#o R manda uma msg
+message(arquivo_temporario)
+#remove o diretório temporário
+file.remove(tempdir())
+```
+
+```{r eval=FALSE}
+#diretorio temporário
+diretorio_temporariO_default=tempdir(check = TRUE)
+#link internet preços combustíveis dados abertos ANP
+link="https://www.anatel.gov.br/dadosabertos/paineis_de_dados/acompanhamento_e_controle/tac.zip"
+#local file
+arquivo_local=tempfile(fileext = ".zip")
+#dowload file https (usando method="curl")
+download.file(url=link,destfile = arquivo_local,mode="wb")
+#lista files do tipo zip
+#list.files(pattern=".zip$")
+#listar os arquivos no zip
+informacoes_arquivo=unzip(arquivo_local,list=TRUE)
+#descompactar no diretório criado
+unzip(zipfile=arquivo_local,exdir=diretorio_temporariO_default)
+#ler o arquivo
+lendo_arquivo=read.csv2(informacoes_arquivo$Name,sep=";",encoding = "UTF-8",header = T)
+```
+
+# Tipo  de Arquivos salvos
+
+- .R - Usado para salvar códigos criados e rotinas de análises (scripts).
+- .RData - Usado para salvar os objetos da área de trabalho (workspace).
+- .Rhistory - Usado para salvar o histórico dos comandos executados (normalmente salvo automaticamente).
+- .Rproj - Formato exclusivo do RStudio, serve para salvar todas as informações utilizadas anteriormente pelo RStudio de maneira simplificada.
+- .Rmd - Formato exclusivo quando você cria um arquivo de R markdown para criar seus relatórios personalizados e automatizados.
+
+# Exclusão de objetos
+
+```{r}
+#lista os objetos no ambiente
+ls()
+#Salva a área de trabalho
+save.image("minhas_area_de_trabalho.RData")
+# Carregar área de trabalho
+load("minhas_area_de_trabalho.RData")
+#apagando o objeto segunda_lista ou rm(A)
+remove(segunda_lista)
+rm(list = ls()) #remover todos os objetos
+```
+
+
+
+
