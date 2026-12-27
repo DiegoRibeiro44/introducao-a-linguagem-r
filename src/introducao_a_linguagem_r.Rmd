@@ -293,7 +293,7 @@ file.remove(tempdir())
 ```{r eval=FALSE}
 #diretorio temporário
 diretorio_temporariO_default=tempdir(check = TRUE)
-#link internet preços combustíveis dados abertos ANP
+#link internet dados abertos Anatel (TAC)
 link="https://www.anatel.gov.br/dadosabertos/paineis_de_dados/acompanhamento_e_controle/tac.zip"
 #local file
 arquivo_local=tempfile(fileext = ".zip")
@@ -306,7 +306,7 @@ informacoes_arquivo=unzip(arquivo_local,list=TRUE)
 #descompactar no diretório criado
 unzip(zipfile=arquivo_local,exdir=diretorio_temporariO_default)
 #ler o arquivo
-lendo_arquivo=read.csv2(informacoes_arquivo$Name,sep=";",encoding = "UTF-8",header = T)
+lendo_arquivo=read.csv2(file.path(diretorio_temporariO_default,informacoes_arquivo$Name),sep=";",encoding = "UTF-8",header = T)
 ```
 
 # Tipo  de Arquivos salvos
